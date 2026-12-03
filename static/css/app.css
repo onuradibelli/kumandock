@@ -356,7 +356,8 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 @media (max-width: 899px) {
   .app, .app.has-dock { display: block; } .rail { display: none; }
   .main { padding: 0 14px calc(98px + var(--safe-b)); }
-  .top { padding: calc(10px + var(--safe-t)) 0 10px; gap: 8px; }
+  .top { margin: 0 -14px 10px; padding: calc(10px + var(--safe-t)) 14px 10px; gap: 8px;
+    background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); }
   .palette-btn { display: none; } .chip-text b { max-width: 150px; }
   .top-actions { gap: 0; } .icon-btn { width: 38px; height: 38px; }
   .view-head h1 { font-size: 26px; }
