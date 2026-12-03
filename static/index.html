@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KumanDock" />
+  <meta name="theme-color" content="#0b0c10" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <title>KumanDock — Mi TV &amp; Android TV Kontrol Merkezi</title>
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <!-- Masaüstü ray -->
+    <nav class="rail" id="rail" aria-label="Bölümler"></nav>
+
+    <div class="main">
+      <header class="top" id="top">
+        <button class="device-chip" id="deviceChip" data-act="device.open" aria-label="Cihaz seç">
+          <span class="dot" id="chipDot"></span>
+          <span class="chip-text"><b id="chipName">Mi TV Box</b><small id="chipSub">Bağlanıyor…</small></span>
+        </button>
+        <button class="palette-btn" data-act="palette.open" aria-label="Komut paleti">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span>Ara ya da komut ver</span><kbd id="kbdHint">Ctrl K</kbd>
+        </button>
+        <div class="top-actions">
+          <span class="sleep-badge" id="sleepBadge" hidden></span>
+          <button class="icon-btn" data-act="activity.open" aria-label="Etkinlik günlüğü" id="btnActivity"></button>
+          <button class="icon-btn" data-act="theme.cycle" aria-label="Tema" id="btnTheme"></button>
+          <button class="icon-btn danger-soft" data-act="power.open" aria-label="Güç" id="btnPower"></button>
+        </div>
+      </header>
+
+      <div class="banner" id="banner" hidden></div>
+
+      <main class="views" id="views"></main>
+      <footer class="app-foot" id="appFoot"></footer>
+    </div>
+
+    <!-- Masaüstü sabit kumanda -->
+    <aside class="dock" id="dock" aria-label="Kumanda"></aside>
+  </div>
+
+  <!-- Mobil alt çubuk -->
+  <nav class="tabbar" id="tabbar" aria-label="Ana gezinme"></nav>
+
+  <div id="sheets"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- PIN kilidi -->
+  <div class="lock" id="lock" hidden>
+    <form class="lock-card" id="lockForm">
+      <div class="lock-mark"></div>
+      <h1>KumanDock</h1>
+      <p>Devam etmek için PIN girin.</p>
+      <input class="input pin" id="lockPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" />
+      <button class="btn primary block">Kilidi aç</button>
+      <small class="err" id="lockErr"></small>
+    </form>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

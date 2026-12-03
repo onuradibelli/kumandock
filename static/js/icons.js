@@ -1,0 +1,111 @@
+// Küçük, tutarlı bir çizgi ikon seti (24x24, 1.8 çizgi kalınlığı)
+const circle = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+const rect = (x, y, w, h, r = 2) =>
+  `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+
+const SPK = 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z';
+const P = {
+  home: 'M3 11.5L12 3l9 8.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  back: 'M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  search: circle(11, 11, 7) + 'M20 20l-3.5-3.5',
+  power: 'M12 3v8M7.05 6.05a8 8 0 1 0 9.9 0',
+  volup: SPK + 'M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
+  voldown: SPK + 'M15.5 9a4 4 0 0 1 0 6',
+  mute: SPK + 'M16 9.5l5 5M21 9.5l-5 5',
+  play: 'M7 4.5v15l12-7.5z',
+  pause: 'M8 5v14M16 5v14',
+  playpause: 'M4 5l8 7-8 7zM15.5 5v14M20 5v14',
+  next: 'M5 5l9 7-9 7zM18.5 5v14',
+  prev: 'M19 5l-9 7 9 7zM5.5 5v14',
+  rw: 'M11 6l-8 6 8 6zM21 6l-8 6 8 6z',
+  ff: 'M13 6l8 6-8 6zM3 6l8 6-8 6z',
+  up: 'M6 15l6-6 6 6',
+  down: 'M6 9l6 6 6-6',
+  left: 'M15 6l-6 6 6 6',
+  right: 'M9 6l6 6-6 6',
+  grid: rect(3.5, 3.5, 7, 7, 2) + rect(13.5, 3.5, 7, 7, 2) + rect(3.5, 13.5, 7, 7, 2) + rect(13.5, 13.5, 7, 7, 2),
+  folder: 'M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z',
+  file: 'M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5',
+  terminal: rect(2.5, 4, 19, 16, 3.5) + 'M7 9.5l3 2.5-3 2.5M13 15h4',
+  cpu: rect(7, 7, 10, 10, 2) + 'M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4',
+  sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
+  sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+  clock: circle(12, 12, 9) + 'M12 7v5l3 2',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3',
+  download: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14',
+  upload: 'M12 16V5M7.5 9.5L12 5l4.5 4.5M5 20h14',
+  refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6',
+  x: 'M6 6l12 12M18 6L6 18',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  wifi: 'M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.7 16a5 5 0 0 1 6.6 0M12 19.5h.01',
+  globe: circle(12, 12, 9) + 'M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  shield: 'M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z',
+  bt: 'M7 8l10 8-5 4.5V3.5L17 8 7 16',
+  tv: rect(3, 5, 18, 12, 2.5) + 'M8 21h8M12 17v4',
+  camera: 'M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z' + circle(12, 13, 3.5),
+  video: rect(3, 6, 13, 12, 2.5) + 'M16 10.5l5-3v9l-5-3',
+  keyboard: rect(2.5, 6, 19, 12, 2.5) + 'M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7 14h10',
+  pointer: 'M6 3l12 7.5-5.2 1.3L15.5 18l-2.3 1-2.7-6.2L6.5 16z',
+  bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6z',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
+  sun: circle(12, 12, 4) + 'M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
+  cmd: 'M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  info: circle(12, 12, 9) + 'M12 11v5M12 8h.01',
+  lock: rect(5, 10.5, 14, 10, 2.5) + 'M8 10.5V8a4 4 0 0 1 8 0v2.5',
+  copy: rect(9, 9, 11, 11, 2.5) + 'M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9',
+  edit: 'M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  qr: rect(3.5, 3.5, 6.5, 6.5, 1.2) + rect(14, 3.5, 6.5, 6.5, 1.2) + rect(3.5, 14, 6.5, 6.5, 1.2) + 'M14 14h3v3M20.5 14v.01M14 20.5h3.5M20.5 17.5v3',
+  hash: 'M5 9h14M5 15h14M10 4L8 20M16 4l-2 16',
+  mic: rect(9, 3, 6, 11, 3) + 'M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21',
+  star: 'M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z',
+  activity: 'M3 12h4l3-8 4 16 3-8h4',
+  drive: rect(3, 13, 18, 7, 2.5) + 'M5.5 13L8 5h8l2.5 8M7.5 16.5h.01',
+  thermo: 'M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z',
+  layers: 'M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5',
+  list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+  cal: rect(3.5, 5, 17, 15.5, 2.5) + 'M3.5 10h17M8 3v4M16 3v4',
+  film: rect(3, 4, 18, 16, 2.5) + 'M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5',
+  image: rect(3, 4, 18, 16, 2.5) + circle(9, 10, 1.8) + 'M3.5 17l5-4.5 4 3.5 3-2.5 5 4',
+  music: 'M9 18V6l11-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z',
+  archive: rect(3, 4, 18, 4.5, 1.5) + 'M5 8.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5M10 13h4',
+  box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
+  eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z' + circle(12, 12, 2.8),
+  arrowR: 'M5 12h14M14 7l5 5-5 5',
+  stop: rect(6, 6, 12, 12, 2.5),
+  record: circle(12, 12, 6),
+  expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  undo: 'M4 9h10a5 5 0 0 1 0 10H9M8 5L4 9l4 4',
+  rocket: 'M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3zM9 17l-3 4 4-1M15 17l3 4-4-1' + circle(12, 10, 1.6),
+  bell: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',
+  save: 'M5 4h11l3 3v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6',
+  pin: 'M9 4h6l-1 6 3 3H7l3-3zM12 13v8',
+  input: 'M4 12h11M11 7l5 5-5 5M20 4v16',
+  palette: circle(12, 12, 9) + 'M8 10h.01M12 7.5h.01M16 10h.01M12 21a2.5 2.5 0 0 1 0-5h2a2 2 0 0 0 2-2',
+  signal: 'M5 20v-4M10 20v-8M15 20V8M20 20V4',
+  ban: circle(12, 12, 9) + 'M5.6 5.6l12.8 12.8',
+  ext: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+  sort: 'M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5',
+  filter: 'M4 5h16l-6 7v6l-4 2v-8z',
+  zap: 'M13 3L5 13.5h6L10 21l8-10.5h-6z',
+  select: rect(4, 4, 16, 16, 4) + 'M8.5 12.5l2.5 2.5 4.5-5',
+  dot: circle(12, 12, 2),
+  ff2: 'M13 6l8 6-8 6zM3 6l8 6-8 6z',
+};
+P.wand = 'M4.5 19.5L14 10M14.5 3.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2zM19 14l.7 1.6 1.6.7-1.6.7L19 18.6l-.7-1.6-1.6-.7 1.6-.7z';
+P.rw2 = P.rw;
+P.settings = P.sliders;
+P.apps = P.grid;
+P.sleep = P.moon;
+P.broom = P.sparkle;
+P.speaker = P.volup;
+
+export const ic = (name, size = 20, cls = '') =>
+  `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[name] || P.dot}"/></svg>`;
+
+export const hasIcon = (n) => n in P;
+export const iconNames = Object.keys(P);
