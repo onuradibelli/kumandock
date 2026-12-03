@@ -1,57 +1,100 @@
-# KumanDock — Mi TV & Android TV Kontrol Merkezi
+<div align="center">
 
-**Geliştirici:** [Onur ADIBELLİ](https://onurya.com) · [onurya.com](https://onurya.com) · [GitHub](https://github.com/onuradibelli/kumandock)
+# KumanDock
 
-Mi TV Box (Android TV / Google TV) cihazını tarayıcıdan yönetmek için: uzaktan kumanda, canlı ekran, uygulamalar, dosyalar, sistem ayarları, otomasyon, temizlik ve terminal. Telefonda ve bilgisayarda çalışır. Sadece Python 3 ve `adb` gerekir; derleme adımı yoktur.
+**Zero-Dependency Web Control Center for Android TV & Google TV**
 
-## Hızlı Kurulum
+[![Version](https://img.shields.io/badge/version-2.1.0-10b981?style=flat-square)](https://github.com/onuradibelli/kumandock/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square)](https://www.python.org/)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-success?style=flat-square)](#quick-start)
+[![Author](https://img.shields.io/badge/author-Onur%20ADIBELL%C4%B0-ff6a1f?style=flat-square)](https://onurya.com)
 
+**English** · [Türkçe](README.tr.md)
+
+</div>
+
+---
+
+**KumanDock** is a fast, self-hosted web & mobile PWA control center for **Mi TV Box, Android TV, and Google TV** devices over ADB. Built with pure Python standard library and vanilla ES modules — no Docker, no Node build step, and zero external dependencies.
+
+## Screenshots
+
+| Desktop Studio View | Mobile PWA Remote |
+| :---: | :---: |
+| <img src="docs/screenshots/desktop-remote.png" alt="KumanDock Desktop Remote" width="600" /> | <img src="docs/screenshots/mobile-remote.png" alt="KumanDock Mobile Remote" width="240" /> |
+
+<details>
+<summary>More screenshots (Settings, Themes, QR Connect & Live Update Check)</summary>
+<br/>
+<img src="docs/screenshots/desktop-settings.png" alt="KumanDock Settings" width="760" />
+</details>
+
+---
+
+## Key Features
+
+- **Remote & Live Screen:** Interactive D-pad, Apple TV–style swipe touchpad, live TV screenshot & touch-to-tap control, keyboard passthrough, media & volume controls, quick app dock, and sleep timer.
+- **Apps & APK Manager:** Search/filter user & system apps, launch/force-stop, pin/rename, batch APK & split-APK installer, APK backup (pull), permissions, battery whitelist, and clear cache/data.
+- **System & Network:** Real-time CPU/RAM/thermal telemetry, custom launcher switcher, Private DNS (AdGuard / Cloudflare), HDMI-CEC controls, display size/DPI/overscan, Bluetooth status, and ping test.
+- **File Manager (`/sdcard`):** Browse, search, preview, upload via drag-and-drop, download (including folder ZIP), rename, move, and delete.
+- **Automation & Cleanup:** Multi-step scenes (Cinema / Night macros), scheduled tasks, storage hogs scanner, and safe Xiaomi/Google TV bloatware disabler.
+- **Terminal & Logs:** Interactive ADB shell with history/presets and live `logcat` viewer with filtering and export.
+- **Bilingual UI (`TR` / `EN`):** Instant Turkish & English interface switching, 6 accent themes, dark/light/system modes, multi-device switcher, `Ctrl/⌘ + K` command palette, and live GitHub update checker.
+
+---
+
+## Quick Start
+
+### 1. Prerequisites
+- **Python 3.10+**
+- **ADB (`android-platform-tools`)**:
+  ```zsh
+  # macOS
+  brew install android-platform-tools
+  ```
+- On your TV Box: **Settings → Device Preferences → About → Tap "Build" 7 times → Developer Options → Enable USB / Network Debugging**.
+
+### 2. Run KumanDock
 ```zsh
 git clone https://github.com/onuradibelli/kumandock.git
 cd kumandock
 ./start.sh
 ```
+Open `http://127.0.0.1:8765` (or `http://localhost:8765`), click the device chip at the top, and add your TV's IP (e.g. `192.168.1.50:5555`). Approve the ADB prompt on your TV screen once.
 
-1. `adb` kurulu olsun (macOS: `brew install android-platform-tools`).
-2. Box’ta: Ayarlar → Cihaz tercihleri → Hakkında → “Derleme”ye 7 kez dokun → Geliştirici seçenekleri → **USB hata ayıklama** ve **Ağ üzerinden ADB** aç.
-3. `./start.sh` çalıştır, tarayıcıda `http://127.0.0.1:8765` açılır.
-4. Üstteki cihaz adına dokun → **Ekle / Tara** ile box’ın IP’sini gir (ör. `192.168.1.50:5555`). İlk bağlantıda TV’de gelen izni onayla.
+> **Try without a physical TV:**
+> ```zsh
+> MITV_DEMO=1 ./start.sh
+> ```
 
-Deneme için gerçek cihaz gerekmez: `MITV_DEMO=1 ./start.sh`
+---
 
-## Telefondan kullanım
+## Mobile (iPhone / Android) PWA
 
-Ayarlar → “Telefondan bağlan” bölümündeki QR kodu okut. Tarayıcı menüsünden “Ana ekrana ekle” ile uygulama gibi açılır. Ağdaki herkes erişebileceği için **Ayarlar → Güvenlik’ten PIN koy**.
+1. Open **Settings → Connect from phone** and scan the QR code from your phone on the same Wi-Fi.
+2. Tap **Share → Add to Home Screen** (Safari) or **Install App** (Chrome) for a full-screen native experience.
+3. Recommended: enable **PIN Protection** under **Settings → Security**.
 
-## Özellikler
+---
 
-- **Sahne (kumanda):** canlı ekran görüntüsü + dokun/kaydır ile kontrol, Ambilight, D‑pad, dokunmatik yüzey kipi, basılı tutarak tekrar, ses/kanal/medya tuşları, metin gönderme, bilgisayar klavyesiyle kumanda, ekran kaydı, PNG indirme, şu an çalan, hızlı uygulamalar.
-- **Uygulamalar:** liste/arama/filtre, aç‑durdur, sabitle, yeniden adlandır, APK yükle (çoklu, ilerleme çubuğu, adresten, split APK), APK yedekle, izinler, arka plan kısıtı, pil muafiyeti, devre dışı bırak/kaldır/veri sil, toplu işlem, çalışan süreçler.
-- **Sistem:** cihaz bilgisi, depolama, launcher seçimi, Bluetooth, canlı CPU/RAM/ısı grafikleri, ekran boyutu/yoğunluk/overscan, ses akışları, surround, DNS, proxy, ping, Wi‑Fi/BT, geliştirici anahtarları, saat/saat dilimi, HDMI‑CEC, TV ayarlarına kısayollar, güç menüsü.
-- **Dosyalar:** gezgin, ara, sırala, önizle, indir (klasör zip), yükle, yeniden adlandır, taşı, kopyala, sil.
-- **Otomasyon:** sahneler (çok adımlı makrolar), sunucuda çalışan zamanlanmış görevler, uyku zamanlayıcısı, hızlı komut, etkinlik günlüğü.
-- **Temizlik:** RAM/önbellek, en çok yer kaplayanlar, bilinen gereksiz Xiaomi/Google paketlerini devre dışı bırak, geri yükle.
-- **Terminal:** ADB shell (geçmiş, hazır komutlar) ve canlı logcat (seviye, filtre, duraklat, kaydet).
-- **Genel:** Ctrl/⌘ + K komut paleti, koyu/açık/sistem tema + 6 vurgu rengi, çoklu cihaz, bağlantı bekçisi, yedek al/geri yükle.
+## macOS Auto-Start & Custom Local Domain
 
-## Güvenlik
+- **Auto-start on login:** `./install-autostart.sh` *(uninstall with `./install-autostart.sh --remove`)*
+- **Access via `http://mitv.panel` (port 80):** `sudo ./enable-domain.sh` *(uninstall with `sudo ./enable-domain.sh --remove`)*
 
-- Sunucu Host başlığını denetler (DNS rebinding’e karşı) ve her POST için `X-MiTV` başlığı + Origin kontrolü ister (CSRF’ye karşı).
-- PIN pbkdf2 ile saklanır, hatalı denemeler sınırlıdır.
-- Paneli yalnızca bu bilgisayarda tutmak için: `MITV_PANEL_HOST=127.0.0.1 ./start.sh`
-- Özel alan adı kullanırsan `MITV_ALLOWED_HOSTS=panel.evim` ekle.
+---
 
-## Otomatik başlatma (macOS)
+## Security & Environment Variables
 
-- `./install-autostart.sh` → oturum açılınca panel kendiliğinden başlar (`--remove` ile kaldır).
-- `sudo ./enable-domain.sh` → `http://mitv.panel` adresi (80 → 8765 yönlendirme). `--remove` ile geri alınır.
+- **Host & CSRF protection:** Validates `Host` header against DNS rebinding and requires `X-MiTV` + `Origin` verification on `POST` requests.
+- **PBKDF2 PIN lock:** Optional PIN lock with brute-force rate limiting.
+- **Env vars:** `MITV_PANEL_PORT`, `MITV_PANEL_HOST`, `MITV_DEFAULT_TARGET`, `ADB_PATH`, `MITV_ALLOWED_HOSTS`, `MITV_DATA_DIR`, `MITV_DEMO`, `KUMANDOCK_REPO`.
 
-## Ortam değişkenleri
+---
 
-`MITV_PANEL_PORT`, `MITV_PANEL_HOST`, `MITV_DEFAULT_TARGET`, `ADB_PATH`, `MITV_ALLOWED_HOSTS`, `MITV_DATA_DIR`, `MITV_DEMO`
+<div align="center">
 
-## Notlar
+Built by **[Onur ADIBELLİ](https://onurya.com)** · [onurya.com](https://onurya.com) · [MIT License](LICENSE)
 
-- **Türkçe karakterle yazma:** Android’in `input text` komutu ç, ğ, ı, ö, ş, ü’yü yazamaz. Box’a [ADBKeyboard](https://github.com/senzhk/ADBKeyBoard) kurup etkinleştirirsen panel otomatik onu kullanır; yoksa harfleri ASCII’ye çevirir ve uyarır.
-- Ayarlar `data/config.json` içinde tutulur.
-- Test: `python3 tools/smoke_test.py` (sahte adb ile tüm uç noktaları dener).
+</div>

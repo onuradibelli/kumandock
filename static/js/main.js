@@ -1,4 +1,5 @@
 import { $, $$, ic, esc, api, S, ACT, on, emit, run, toast, sheet, closeTopSheet, confirmBox, promptBox, store, fmtClock, fmtDur, visible } from './util.js';
+import { initI18n, getLang, setLang } from './i18n.js';
 import { loadConfig, saveConfig } from './data.js';
 import { buildRemote } from './remote.js';
 import { openPalette } from './palette.js';
@@ -345,6 +346,12 @@ async function renderFooter(force = false) {
       <a href="${esc(info.repo_url || 'https://github.com/onuradibelli/kumandock')}" target="_blank" rel="noopener">GitHub</a>
     </div>
     <button class="upd-pill ${cls}" id="footUpdBtn" title="Güncellemeyi tekrar kontrol et">${txt}</button>`;
+  const langBtn = document.createElement('button');
+  langBtn.className = 'upd-pill';
+  langBtn.textContent = getLang() === 'en' ? 'TR / EN' : 'TR / EN';
+  langBtn.title = 'Dil Değiştir / Switch Language';
+  langBtn.onclick = () => setLang(getLang() === 'en' ? 'tr' : 'en');
+  f.appendChild(langBtn);
   const btn = $('#footUpdBtn');
   if (btn) btn.onclick = () => {
     if (u && u.status === 'update_available' && u.release_url) window.open(u.release_url, '_blank', 'noopener');
@@ -372,6 +379,7 @@ async function boot(force) {
 }
 
 (async function init() {
+  initI18n();
   applyTheme();
   renderNav();
   $('#views').innerHTML = NAV.map((n) => `<section class="view" id="view-${n.id}" aria-label="${n.label}"></section>`).join('');

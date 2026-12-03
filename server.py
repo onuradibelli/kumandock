@@ -46,7 +46,7 @@ STATIC_DIR = BASE_DIR / "static"
 DATA_DIR = Path(os.environ.get("MITV_DATA_DIR", BASE_DIR / "data"))
 DEFAULT_TARGET = os.environ.get("MITV_DEFAULT_TARGET", "192.168.1.50:5555")
 DEMO = os.environ.get("MITV_DEMO") == "1"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 APP_NAME = "KumanDock"
 AUTHOR = "Onur ADIBELLİ"
 SITE_URL = "https://onurya.com"

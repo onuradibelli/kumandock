@@ -1,5 +1,6 @@
 import { $, $$, ic, esc, api, S, store, emit, run, toast, confirmBox, promptBox, toggle, copyText, download } from './util.js';
 import { loadConfig, saveConfig } from './data.js';
+import { getLang, setLang } from './i18n.js';
 
 let root, host = null;
 const ACCENTS = [['default', '#ff6a1f', 'Turuncu'], ['ice', '#3fc1ff', 'Buz'], ['rose', '#ff4f9a', 'Gül'], ['mint', '#35e0a1', 'Nane'], ['violet', '#9b7bff', 'Mor'], ['sun', '#ffc83d', 'Güneş']];
@@ -32,6 +33,8 @@ function draw() {
         <div class="seg" id="themeSeg">${[['dark', 'Koyu'], ['light', 'Açık'], ['auto', 'Sistem']].map(([v, t]) => `<button data-th="${v}" class="${mode === v ? 'active' : ''}">${t}</button>`).join('')}</div>
         <div class="small muted" style="margin:16px 0 8px">Vurgu rengi</div>
         <div class="row gap" id="accSeg">${ACCENTS.map(([v, c, t]) => `<button class="swatch ${acc === v ? 'on' : ''}" data-ac="${v}" style="--c:${c}" aria-label="${t}" title="${t}"></button>`).join('')}</div>
+        <div class="small muted" style="margin:16px 0 8px">Dil / Language</div>
+        <div class="seg" id="langSeg">${[['tr', 'Türkçe'], ['en', 'English']].map(([v, t]) => `<button data-lang="${v}" class="${getLang() === v ? 'active' : ''}">${t}</button>`).join('')}</div>
         <div class="li" style="margin-top:14px"><span class="li-main"><b>Dokunsal geri bildirim</b><small>Tuşlara basınca titreşim (destekleyen telefonlarda)</small></span>${toggle('setHap', S.haptics)}</div></div>
       <div class="card c6"><div class="card-t" style="margin-bottom:14px">${ic('tv', 18)}Cihazlar</div><div class="list">${devs.map((d, i) => `<div class="li"><span class="li-main"><b>${esc(d.name)}</b><small class="mono">${esc(d.target)}${d.target === S.target ? ' · aktif' : ''}</small></span>
         <button class="icon-btn" data-dren="${i}" aria-label="Adlandır">${ic('edit', 16)}</button>${devs.length > 1 ? `<button class="icon-btn" data-ddel="${i}" aria-label="Sil">${ic('trash', 16)}</button>` : ''}</div>`).join('')}</div>
@@ -115,6 +118,7 @@ export const settingsView = {
       const d = b.dataset;
       if (d.th) { store.set('theme', d.th); emit('theme'); draw(); }
       if (d.ac) { store.set('accent', d.ac); emit('theme'); draw(); }
+      if (d.lang) { setLang(d.lang); }
       if (d.dren !== undefined) {
         const dv = S.cfg.devices[+d.dren];
         const n = await promptBox({ title: 'Cihaz adı', value: dv.name });
