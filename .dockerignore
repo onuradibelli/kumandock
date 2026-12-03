@@ -1,0 +1,6 @@
+.git
+data
+panel.log
+__pycache__
+*.pyc
+docs

@@ -49,6 +49,13 @@ function draw() {
         <div class="row"><button class="btn" id="expBtn">${ic('download', 15)}Dışa aktar</button><button class="btn" id="impBtn">${ic('upload', 15)}İçe aktar</button><input type="file" id="impFile" accept="application/json" hidden /></div></div>
       <div class="card c6"><div class="card-t" style="margin-bottom:14px">${ic('info', 18)}Hakkında &amp; Güncelleme</div><div class="list" id="aboutList"><div class="skeleton" style="height:70px"></div></div>
         <div class="row" style="margin-top:12px; gap:8px; flex-wrap:wrap;"><button class="btn sm" id="updBtn">Güncellemeyi Kontrol Et</button><button class="btn sm" id="palBtn">Komut paleti (Ctrl/⌘ K)</button></div></div>
+      <div class="card c6"><div class="card-t" style="margin-bottom:14px">${ic('keyboard', 18)}Türkçe Klavye (ADBKeyboard)</div>
+        <p class="card-sub">TV’ye ç, ğ, ı, ö, ş, ü karakterlerini doğrudan yazabilmek için tek tıkla ADBKeyboard kurun.</p>
+        <div class="row" style="margin-top:10px; gap:10px; align-items:center;"><span class="badge" id="akbState">Kontrol ediliyor…</span><button class="btn sm primary" id="akbInstallBtn">Kur &amp; Etkinleştir</button></div></div>
+      <div class="card c6"><div class="card-t" style="margin-bottom:14px">${ic('bolt', 18)}Siri Kestirmeleri &amp; Webhook</div>
+        <p class="card-sub">iPhone Kestirmeler uygulamasından “URL İçeriğini Al” ile TV’yi sesli yönetin.</p>
+        <div class="list" id="whList" style="margin-top:10px"><div class="skeleton" style="height:60px"></div></div>
+        <div class="row" style="margin-top:10px; gap:8px;"><button class="btn sm" id="whCopyHome">Ana Ekran URL Kopyala</button><button class="btn sm" id="whRegenBtn">Yeni Anahtar</button></div></div>
     </div>`;
   drawAbout();
 }
@@ -72,6 +79,18 @@ async function drawAbout(forceUpd = false) {
     ].map(([k, v]) => `<div class="li"><span class="li-main"><small>${k}</small><b class="mono" style="font-size:13px">${v}</b></span></div>`).join('');
     $('#lanUrl', root).textContent = host.lan_url;
     drawQR(host.lan_url);
+    try {
+      const [akb, wh] = await Promise.all([api.get('/api/adbkeyboard_status'), api.get('/api/webhook_key')]);
+      const st = $('#akbState', root);
+      if (st) { st.textContent = akb.installed ? 'Kurulu ✓' : 'Kurulu değil'; st.className = `badge ${akb.installed ? 'ok' : ''}`; }
+      const wl = $('#whList', root);
+      if (wl && wh.key) {
+        host._whHome = `${host.lan_url}/api/webhook?key=${wh.key}&cmd=key&val=home&target=${encodeURIComponent(S.target)}`;
+        const whMute = `${host.lan_url}/api/webhook?key=${wh.key}&cmd=key&val=mute&target=${encodeURIComponent(S.target)}`;
+        wl.innerHTML = `<div class="li"><span class="li-main"><small>Anahtar</small><b class="mono" style="font-size:12px">${esc(wh.key)}</b></span></div>
+          <div class="li"><span class="li-main"><small>Sessiz Örneği</small><b class="mono" style="font-size:11px;word-break:break-all">${esc(whMute)}</b></span></div>`;
+      }
+    } catch {}
   } catch (e) { $('#aboutList', root).innerHTML = `<div class="muted small">${esc(e.message)}</div>`; }
   try { const a = await fetch('/api/auth/state').then((r) => r.json()); $('#pinState', root).textContent = a.required ? 'PIN etkin: panel her yeni tarayıcıda PIN ister.' : 'Ağdaki herkes paneli açabilir. PIN ile kilitleyin.'; $('#pinBtn', root).textContent = a.required ? 'PIN’i değiştir / kaldır' : 'PIN ayarla'; $('#pinBtn', root).dataset.on = a.required ? '1' : ''; } catch {}
 }
@@ -137,6 +156,9 @@ export const settingsView = {
       if (b.id === 'expBtn') run(exportAll);
       if (b.id === 'impBtn') $('#impFile', el).click();
       if (b.id === 'updBtn') { toast('GitHub üzerinden kontrol ediliyor...'); drawAbout(true); }
+      if (b.id === 'akbInstallBtn') { await run(() => api.post('/api/install_adbkeyboard'), 'ADBKeyboard kuruldu ve etkinleştirildi'); drawAbout(); }
+      if (b.id === 'whCopyHome' && host?._whHome) copyText(host._whHome);
+      if (b.id === 'whRegenBtn') { await run(() => api.post('/api/webhook_key'), 'Yeni webhook anahtarı üretildi'); drawAbout(); }
       if (b.id === 'palBtn') document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
     });
     el.addEventListener('change', async (e) => {

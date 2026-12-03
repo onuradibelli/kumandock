@@ -4,7 +4,7 @@
 
 **Zero-Dependency Web Control Center for Android TV & Google TV**
 
-[![Version](https://img.shields.io/badge/version-2.1.0-10b981?style=flat-square)](https://github.com/onuradibelli/kumandock/releases)
+[![Version](https://img.shields.io/badge/version-2.2.0-10b981?style=flat-square)](https://github.com/onuradibelli/kumandock/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-success?style=flat-square)](#quick-start)
@@ -62,6 +62,11 @@ cd kumandock
 ./start.sh
 ```
 Open `http://127.0.0.1:8765` (or `http://localhost:8765`), click the device chip at the top, and add your TV's IP (e.g. `192.168.1.50:5555`). Approve the ADB prompt on your TV screen once.
+
+> **Docker (Raspberry Pi / Home Server 24/7):**
+> ```zsh
+> docker compose up -d
+> ```
 
 > **Try without a physical TV:**
 > ```zsh

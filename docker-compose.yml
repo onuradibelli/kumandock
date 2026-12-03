@@ -1,0 +1,11 @@
+services:
+  kumandock:
+    build: .
+    container_name: kumandock
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./data:/app/data
+      - ~/.android:/root/.android
+    environment:
+      - MITV_PANEL_PORT=8765

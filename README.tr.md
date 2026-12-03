@@ -4,7 +4,7 @@
 
 **Mi TV Box, Android TV ve Google TV için Sıfır Bağımlılıklı Web Kontrol Merkezi**
 
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.1.0-10b981?style=flat-square)](https://github.com/onuradibelli/kumandock/releases)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.2.0-10b981?style=flat-square)](https://github.com/onuradibelli/kumandock/releases)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square)](https://www.python.org/)
 [![Bağımlılık](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-yok-success?style=flat-square)](#h%C4%B1zl%C4%B1-kurulum)
@@ -62,6 +62,11 @@ cd kumandock
 ./start.sh
 ```
 Tarayıcıda `http://127.0.0.1:8765` (veya `http://localhost:8765`) açılır. Üstteki cihaz adına tıklayıp TV'nin IP adresini gir (ör. `192.168.1.50:5555`) ve TV ekranında çıkan izni bir kez onayla.
+
+> **Docker (Raspberry Pi / Ev Sunucusu 7/24):**
+> ```zsh
+> docker compose up -d
+> ```
 
 > **Gerçek TV olmadan denemek için:**
 > ```zsh

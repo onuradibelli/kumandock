@@ -383,6 +383,13 @@ async function boot(force) {
   }
   await refreshStatus();
   renderFooter();
+  const sp = new URLSearchParams(location.search);
+  const sharedRaw = sp.get('share_url') || sp.get('share_text') || '';
+  const sharedMatch = sharedRaw.match(/https?:\/\/[^\s]+/);
+  if (sharedMatch) {
+    history.replaceState({}, '', location.pathname + location.hash);
+    run(() => api.post('/api/open_url', { url: sharedMatch[0] }), 'Paylaşılan bağlantı TV’de açıldı');
+  }
   await go(location.hash.slice(1) || 'remote', { push: false });
   if (S.info.demo) toast('Deneme modu: cihaz yerine sahte bir TV kullanılıyor', 'warn');
 }

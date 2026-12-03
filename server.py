@@ -46,7 +46,7 @@ STATIC_DIR = BASE_DIR / "static"
 DATA_DIR = Path(os.environ.get("MITV_DATA_DIR", BASE_DIR / "data"))
 DEFAULT_TARGET = os.environ.get("MITV_DEFAULT_TARGET", "192.168.1.50:5555")
 DEMO = os.environ.get("MITV_DEMO") == "1"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 APP_NAME = "KumanDock"
 AUTHOR = "Onur ADIBELLİ"
 SITE_URL = "https://onurya.com"
@@ -1145,6 +1145,112 @@ def api_screenshot(c):
     h.send_header("Cache-Control", "no-store")
     h.end_headers()
     h.wfile.write(out)
+
+
+@route("GET", "/api/stream.mjpeg", raw=True)
+def api_stream_mjpeg(c):
+    h = c.h
+    h.send_response(HTTPStatus.OK)
+    h.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
+    h.send_header("Cache-Control", "no-store")
+    h.end_headers()
+    deadline = time.time() + 120
+    while time.time() < deadline:
+        rc, out, _ = run_adb(["exec-out", "screencap", "-p"], target=c.target, timeout=10, binary=True)
+        if rc != 0 or not out.startswith(b"\x89PNG"):
+            time.sleep(0.5)
+            continue
+        try:
+            header = (
+                b"--frame\r\n"
+                b"Content-Type: image/png\r\n"
+                + f"Content-Length: {len(out)}\r\n\r\n".encode("ascii")
+            )
+            h.wfile.write(header + out + b"\r\n")
+            h.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            break
+        time.sleep(0.25)
+
+
+@route("GET", "/api/webhook_key")
+def api_webhook_key_get(c):
+    cfg = load_config()
+    key = cfg.get("webhook_key")
+    if not key:
+        key = secrets.token_urlsafe(18)
+        cfg["webhook_key"] = key
+        save_config(cfg)
+    return {"key": key}
+
+
+@route("POST", "/api/webhook_key")
+def api_webhook_key_regen(c):
+    cfg = load_config()
+    key = secrets.token_urlsafe(18)
+    cfg["webhook_key"] = key
+    save_config(cfg)
+    return {"key": key}
+
+
+@route("GET", "/api/webhook", public=True)
+def api_webhook(c):
+    cfg = load_config()
+    expected = cfg.get("webhook_key", "")
+    provided = c.qs.get("key", [""])[0]
+    if not expected or not provided or not hmac.compare_digest(expected, provided):
+        raise ApiError("Geçersiz webhook anahtarı", HTTPStatus.UNAUTHORIZED)
+    cmd = c.qs.get("cmd", [""])[0]
+    val = c.qs.get("val", [""])[0]
+    target = c.target
+    if cmd == "key":
+        code = KEYEVENTS.get(val)
+        if code is None:
+            raise ApiError("Bilinmeyen tuş")
+        run_shell(target, f"input keyevent {code}", timeout=6)
+        return {"ok": True, "cmd": cmd, "val": val}
+    if cmd == "macro":
+        res = run_macro(target, macro_id=val)
+        return {"ok": True, "cmd": cmd, "val": val, "result": res}
+    if cmd == "app":
+        pkg = validate_pkg(val)
+        run_shell(target, f"monkey -p {pkg} -c android.intent.category.LEANBACK_LAUNCHER 1 2>/dev/null || monkey -p {pkg} -c android.intent.category.LAUNCHER 1", timeout=10)
+        return {"ok": True, "cmd": cmd, "val": val}
+    if cmd == "url":
+        if not re.match(r"^https?://", val):
+            raise ApiError("Geçerli http/https URL girin")
+        run_shell(target, f"am start -a android.intent.action.VIEW -d {shlex.quote(val)}", timeout=8)
+        return {"ok": True, "cmd": cmd, "val": val}
+    raise ApiError("Bilinmeyen webhook komutu")
+
+
+@route("GET", "/api/adbkeyboard_status")
+def api_adbkeyboard_status(c):
+    if DEMO:
+        return {"installed": True}
+    rc, out, _ = run_shell(c.target, "pm list packages com.android.adbkeyboard", timeout=8)
+    return {"installed": "com.android.adbkeyboard" in out}
+
+
+@route("POST", "/api/install_adbkeyboard")
+def api_install_adbkeyboard(c):
+    if DEMO:
+        return {"ok": True, "output": "Demo modunda ADBKeyboard simüle edildi."}
+    url = "https://github.com/senzhk/ADBKeyBoard/raw/master/ADBKeyboard.apk"
+    with tempfile.NamedTemporaryFile(suffix=".apk", delete=False) as tmp:
+        tmp_path = tmp.name
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": f"{APP_NAME}/{VERSION}"})
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            Path(tmp_path).write_bytes(resp.read())
+        rc, out, err = run_adb(["install", "-r", tmp_path], target=c.target, timeout=60)
+        if rc != 0:
+            raise ApiError((err or out or "Kurulum başarısız").strip(), HTTPStatus.BAD_GATEWAY)
+        run_shell(c.target, "ime enable com.android.adbkeyboard/.AdbIME; ime set com.android.adbkeyboard/.AdbIME", timeout=8)
+        return {"ok": True, "output": "ADBKeyboard kuruldu ve aktif edildi."}
+    finally:
+        if os.path.exists(tmp_path):
+            os.unlink(tmp_path)
 
 
 RECORD = {"state": "idle", "path": None, "started": 0, "seconds": 0, "error": "", "target": None}

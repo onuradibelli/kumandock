@@ -326,7 +326,20 @@ function setLive(v) {
   v ? liveLoop() : clearTimeout(liveT);
 }
 
-ACT['stage.snap'] = () => snap();
+let streamOn = false;
+ACT['stage.stream'] = (el) => {
+  streamOn = !streamOn;
+  el.classList.toggle('active', streamOn);
+  const sc = $('#screen');
+  if (streamOn) {
+    setLive(false);
+    sc.innerHTML = `<img src="/api/stream.mjpeg?target=${encodeURIComponent(S.target)}&t=${Date.now()}" alt="TV Canlı Akış" /><span class="live-dot">MJPEG</span>`;
+    toast('Kesintisiz MJPEG akışı başlatıldı');
+  } else {
+    snap();
+  }
+};
+ACT['stage.snap'] = () => { streamOn = false; snap(); };
 ACT['stage.save'] = () => {
   if (!lastBlob) return;
   const a = document.createElement('a');
@@ -491,6 +504,7 @@ export const remoteView = {
           <div class="stage-bar">
             <div class="row"><button class="btn primary sm" data-act="stage.snap">${ic('camera', 16)}Görüntü al</button>
               <label class="btn sm" style="cursor:pointer"><span class="switch" style="transform:scale(.8);margin:-4px -2px"><input type="checkbox" id="liveSw" /><i></i></span>Canlı</label>
+              <button class="btn sm" data-act="stage.stream">Akış</button>
               <button class="btn sm" data-act="stage.tap">${ic('pointer', 16)}Dokun</button></div>
             <div class="row"><button class="btn sm" id="btnSaveShot" data-act="stage.save" disabled>${ic('download', 16)}PNG</button>
               <button class="btn sm" data-act="rec.open">${ic('video', 16)}Kayıt</button><button class="btn sm" data-act="stage.full" aria-label="Tam ekran">${ic('expand', 16)}</button></div>
