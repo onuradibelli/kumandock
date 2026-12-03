@@ -1180,7 +1180,7 @@ def api_webhook_key_get(c):
     if not key:
         key = secrets.token_urlsafe(18)
         cfg["webhook_key"] = key
-        save_config(cfg)
+        save_config()
     return {"key": key}
 
 
@@ -1189,7 +1189,7 @@ def api_webhook_key_regen(c):
     cfg = load_config()
     key = secrets.token_urlsafe(18)
     cfg["webhook_key"] = key
-    save_config(cfg)
+    save_config()
     return {"key": key}
 
 
