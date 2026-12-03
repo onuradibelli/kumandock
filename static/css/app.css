@@ -362,8 +362,8 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
   .view-head h1 { font-size: 26px; }
   .bento { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
   .card { padding: 16px; border-radius: 20px; }
-  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(10px + var(--safe-b)); padding: 7px 6px; border-radius: 26px;
-    background: color-mix(in srgb, var(--surface-2) 82%, transparent); backdrop-filter: blur(22px) saturate(1.4); border: 1px solid var(--line-2); box-shadow: 0 20px 40px -12px rgba(0,0,0,.7); }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; padding: 8px 10px calc(8px + var(--safe-b)); border-radius: 22px 22px 0 0; border-bottom: 0;
+    background: color-mix(in srgb, var(--surface-2) 88%, transparent); backdrop-filter: blur(22px) saturate(1.4); border-top: 1px solid var(--line-2); box-shadow: 0 -10px 30px -10px rgba(0,0,0,.35); }
   .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 5px; border-radius: 20px; color: var(--text-3); font-size: 10.5px; font-weight: 550; }
   .tab.active { color: var(--text); background: var(--surface-3); } .tab.active .ic { color: var(--accent); }
   .remote { max-width: none; border-radius: 40px; padding: 20px 18px 22px; }
