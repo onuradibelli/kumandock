@@ -101,6 +101,15 @@ const EN_MAP = {
   'Tamamen kapat': 'Power off',
   'Güncel · v2.0.0': 'Up to date · v2.0.0',
   'Güncel (v2.0.0)': 'Up to date (v2.0.0)',
+  'Nasıl Bağlanılır? (İlk Kurulum Rehberi)': 'How to Connect? (Quick Setup Guide)',
+  'Yeni cihaz ekle': 'Add new device',
+  'Ağda ara': 'Scan network',
+  'Bağlan': 'Connect',
+  'Bağlantıyı kes': 'Disconnect',
+  'ADB’yi yeniden başlat': 'Restart ADB',
+  'Android 11+ kablosuz eşleştirme': 'Android 11+ wireless pairing',
+  'Eşleştir': 'Pair',
+  'Aktif': 'Active',
 };
 
 export function getLang() {

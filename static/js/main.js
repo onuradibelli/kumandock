@@ -215,7 +215,16 @@ ACT['device.open'] = () => {
       <div class="stack gap-s"><div class="row between"><b>Ağda ara</b><button class="btn sm" id="scanBtn">${ic('search', 15)}Tara</button></div><div id="scanOut" class="chips"></div></div>
       <details><summary class="muted small" style="cursor:pointer">Android 11+ kablosuz eşleştirme</summary>
         <form id="pairForm" class="stack gap-s" style="margin-top:10px"><p class="small muted">TV’de Geliştirici seçenekleri → Kablosuz hata ayıklama → “Eşleştirme koduyla cihaz eşleştir” ekranındaki adresi ve 6 haneli kodu girin.</p>
-        <div class="input-group"><input class="input" name="host" placeholder="192.168.1.50:37123" required /><input class="input" name="code" placeholder="123456" inputmode="numeric" maxlength="6" style="max-width:110px" required /><button class="btn">Eşleştir</button></div></form></details></div>`;
+        <div class="input-group"><input class="input" name="host" placeholder="192.168.1.50:37123" required /><input class="input" name="code" placeholder="123456" inputmode="numeric" maxlength="6" style="max-width:110px" required /><button class="btn">Eşleştir</button></div></form></details>
+      <div class="sep" style="margin:0"></div>
+      <details open><summary style="cursor:pointer; font-weight:600; font-size:13px;">Nasıl Bağlanılır? (İlk Kurulum Rehberi)</summary>
+        <div class="stack gap-s small muted" style="margin-top:10px; line-height:1.55;">
+          <div><b>1. Geliştirici Seçeneklerini Aç:</b> TV’de <i>Ayarlar → Cihaz Tercihleri → Hakkında → Derleme</i> üzerine <b>7 kez</b> basın.</div>
+          <div><b>2. ADB’yi Aktif Et:</b> <i>Geliştirici Seçenekleri → USB Hata Ayıklama</i> (ve varsa <i>Ağ üzerinden ADB</i>) açın. Bağlanmazsa kapatıp tekrar açın.</div>
+          <div><b>3. IP ve Port Gir:</b> TV’deki <i>Ayarlar → Ağ</i> bölümünden IP’yi alıp sonuna <code>:5555</code> ekleyin (ör. <code>192.168.1.50:5555</code>) ve yukarıdan <b>+ Ekle</b>’ye basın.</div>
+          <div><b>4. TV Ekranından Onayla:</b> İlk bağlantıda TV ekranında çıkan <i>“Her zaman izin ver”</i> kutucuğunu işaretleyip <b>Tamam</b> deyin.</div>
+        </div>
+      </details></div>`;
     s.body.onclick = async (e) => {
       const d = e.target.closest('[data-dev]');
       if (d) { await switchDevice(d.dataset.dev); draw(s); return; }
